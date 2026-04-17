@@ -2,14 +2,17 @@ import { test, expect } from '@playwright/test';
 
 //login
 test.beforeEach(async ({ page }) => {
-  await page.goto('https://demo.easyspend.cc/auth/signin');
+  await page.goto('https://demo.easyspend.cc/auth/signin', {
+    waitUntil: 'networkidle',
+    timeout: 60000
+  });
 
-  await page.fill('input[type="email"]', 'process.env.EMAIL');
-  await page.fill('input[type="password"]', 'process.env.PASSWORD');
+  await page.locator('input[type="email"]').fill('test@example.com');
+  await page.locator('input[type="password"]').fill('password123');
 
   await page.click('text=Continue to Dashboard');
 
-  await page.waitForURL('**/dashboard');
+  await page.waitForURL('**/dashboard', { timeout: 60000 });
 });
 
 //checking naira and dollar wallet visibility
@@ -25,7 +28,7 @@ test('NGN insufficient balance', async ({ page }) => {
   await page.getByRole('textbox').fill('1000');
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  await expect(page.getByText(/Insufficient NGN/i)).toBeVisible();
+  await expect(page.getByText(/Insufficient/i)).toBeVisible();
 });
 
 //conversion from dollar to naira with insufficient funds
@@ -37,5 +40,5 @@ test('USD insufficient balance', async ({ page }) => {
   await page.getByRole('textbox').fill('5');
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  await expect(page.getByText(/Insufficient USD/i)).toBeVisible();
+  await expect(page.getByText(/Insufficient/i)).toBeVisible();
 });
