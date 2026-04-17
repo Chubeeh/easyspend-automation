@@ -9,6 +9,11 @@ This project contains automated tests for EasySpend wallet functionality using P
 - NGN to USD conversion (insufficient balance)
 - USD to NGN conversion (insufficient balance)
 
+## Challenges Faced
+- Login flow stability across browsers
+- Timeout issues during page navigation
+- Selector reliability for dynamic UI elements
+
 ## Tools Used
 - Playwright
 - TypeScript
